@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>KUBO STAFF</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1ea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KUBO STAFF">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Schedule, tasks and bar in one place.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KUBO STAFF">
+<meta property="og:description" content="Schedule, tasks and bar in one place.">
+<meta property="og:url" content="https://moon-tetuan.github.io/kubo-staff/home/">
+<meta property="og:image" content="https://moon-tetuan.github.io/kubo-staff/icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#fbf8f2;color:#3b3330;font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#home{flex:1;overflow:auto;width:100%;max-width:520px;margin:0 auto;padding:20px 18px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;flex-direction:column;align-items:center;padding:6px 0 10px}
+.brand img{width:112px;height:112px}
+h1{margin:0;font-size:28px;font-weight:900;letter-spacing:.14em;text-indent:.14em}
+.app{display:flex;align-items:center;gap:16px;min-height:98px;padding:16px 18px;border-radius:18px;background:#fff;border:1.5px solid #eee4d8;color:inherit;text-decoration:none}
+.app:active{background:#f1ebe3}
+.app svg{width:38px;height:38px;flex:none}
+.app b{display:block;font-size:22px;line-height:1.2}
+.app small{display:block;font-size:15px;color:#6b6662;margin-top:3px}
+.app i{margin-left:auto;font-style:normal;font-size:28px;color:#8a7f76}
+.note{margin:4px 6px 0;text-align:center;font-size:15px;color:#6b6662}
+a:focus-visible,button:focus-visible{outline:3px solid #6f5642;outline-offset:2px}
+#top{display:flex;align-items:center;justify-content:space-between;height:48px;flex:none;padding:0 6px;background:#3b3330}
+#top a,#top button{display:flex;align-items:center;height:48px;padding:0 14px;border:0;background:none;color:#fff;font:inherit;line-height:1;font-weight:700;text-decoration:none;cursor:pointer}
+#top a:focus-visible,#top button:focus-visible{outline-color:#fff;outline-offset:-4px}
+#top button{font-weight:500;font-size:15px}
+#frames{flex:1;min-height:0}
+iframe{border:0;display:block;width:100%;height:100%}
+</style>
+</head><body>
+<main id="home">
+  <div class="brand"><img src="../icon-192.png" alt=""><h1>KUBO STAFF</h1></div>
+  <a class="app" href="#schedule">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 2.5V7M16 2.5V7"/></svg>
+    <span><b>Schedule</b><small>Availability, days off, find cover</small></span><i aria-hidden="true">›</i></a>
+  <a class="app" href="#tasks">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12.3 2.8 2.8L16.3 9.4"/></svg>
+    <span><b>Tasks</b><small>Your tasks and requests</small></span><i aria-hidden="true">›</i></a>
+  <a class="app" href="#bar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16l-8 9zM12 13v7M8 20.5h8"/></svg>
+    <span><b>Bar</b><small>Bar team only</small></span><i aria-hidden="true">›</i></a>
+  <p class="note">Use the same PIN for all three.</p>
+  <p class="note" id="save" hidden></p>
+</main>
+<nav id="top" hidden><a href="#">‹ Home</a><button id="again" type="button">Reload</button></nav>
+<div id="frames" hidden></div>
+<script>
+// Each button opens the app's existing page, so the apps and their old links stay as they are.
+var APPS={schedule:['../','KUBO SCHEDULE'],tasks:['../tasks/','KUBO TASKS'],bar:['../bar/','KUBO BAR']};
+var $=function(id){return document.getElementById(id)},open={},now='';
+function show(){
+  var k=location.hash.slice(1);now=APPS.hasOwnProperty(k)?k:'';
+  $('home').hidden=!!now;$("top").hidden=$('frames').hidden=!now;
+  // An opened app stays loaded, so going Home and back does not lose a half-typed form or the PIN.
+  if(now&&!open[now]){
+    var f=document.createElement('iframe');
+    f.src=APPS[now][0];f.title=APPS[now][1];f.allow='clipboard-write';
+    $('frames').appendChild(f);open[now]=f;
+  }
+  for(var n in open)open[n].hidden=n!==now;
+  document.title=now?APPS[now][1]:'KUBO STAFF';
+}
+$('again').onclick=function(){if(open[now]){open[now].remove();delete open[now];show();}};
+window.addEventListener('hashchange',show);
+if(!(navigator.standalone||matchMedia('(display-mode: standalone)').matches)){
+  $('save').textContent=/android/i.test(navigator.userAgent)?'To save it: tap ⋮, then Add to Home screen.':'To save it: tap Share, then Add to Home Screen.';
+  $('save').hidden=false;
+}
+show();
+</script>
+<noscript><p class="note"><a href="../">Schedule</a> · <a href="../tasks/">Tasks</a> · <a href="../bar/">Bar</a></p></noscript>
+</body></html>
